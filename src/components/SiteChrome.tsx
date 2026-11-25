@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-type Lang = "en" | "de";
+type Lang = "en" | "de" | "es";
 
 const NAV = {
   en: [
@@ -13,21 +13,41 @@ const NAV = {
     { href: "/de#weiss", label: "Weißes Bild" },
     { href: "/de#faq", label: "FAQ" },
   ],
+  es: [
+    { href: "/es", label: "Pantalla Negra" },
+    { href: "/es/pantalla-negra-para-celular", label: "Para celular" },
+    { href: "/es/pantalla-negra-para-dormir", label: "Para dormir" },
+    { href: "/es/pantalla-negra-amoled", label: "AMOLED" },
+  ],
 } as const;
 
 const ALL_TOOLS = [
-  { href: "/", en: "Pure Black Wallpaper", de: "Rein schwarze Wallpaper" },
+  {
+    href: "/",
+    en: "Pure Black Wallpaper",
+    de: "Rein schwarze Wallpaper",
+    es: "Wallpaper negro puro",
+  },
   {
     href: "/black-screen",
     en: "Black Screen – full screen black",
     de: "Schwarzer Bildschirm (Vollbild)",
+    es: "Pantalla negra en pantalla completa",
   },
   {
     href: "/white-screen",
     en: "White Screen – full brightness",
     de: "Weißes Bild (Vollbild)",
+    es: "Pantalla blanca (brillo máximo)",
   },
-  { href: "/de", en: "Deutsche Version", de: "Deutsch" },
+  {
+    href: "/black-background",
+    en: "Black Background #000000",
+    de: "Schwarzer Hintergrund #000000",
+    es: "Fondo negro #000000",
+  },
+  { href: "/es", en: "Español – Pantalla Negra", de: "Spanisch", es: "Inicio en español" },
+  { href: "/de", en: "Deutsche Version", de: "Deutsch", es: "Versión en alemán" },
 ];
 
 export function SiteHeader({
@@ -60,14 +80,35 @@ export function SiteHeader({
               {item.label}
             </Link>
           ))}
-          {lang === "en" ? (
-            <Link href="/de" className="transition-colors hover:text-white">
-              DE
-            </Link>
-          ) : (
-            <Link href="/black-screen" className="transition-colors hover:text-white">
-              EN
-            </Link>
+          {lang === "en" && (
+            <>
+              <Link href="/es" className="transition-colors hover:text-white">
+                ES
+              </Link>
+              <Link href="/de" className="transition-colors hover:text-white">
+                DE
+              </Link>
+            </>
+          )}
+          {lang === "de" && (
+            <>
+              <Link href="/es" className="transition-colors hover:text-white">
+                ES
+              </Link>
+              <Link href="/black-screen" className="transition-colors hover:text-white">
+                EN
+              </Link>
+            </>
+          )}
+          {lang === "es" && (
+            <>
+              <Link href="/" className="transition-colors hover:text-white">
+                EN
+              </Link>
+              <Link href="/de" className="transition-colors hover:text-white">
+                DE
+              </Link>
+            </>
           )}
         </nav>
       </div>
@@ -80,13 +121,17 @@ export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
     <footer className="border-t border-zinc-900">
       <div className="mx-auto max-w-4xl px-5 py-10">
         <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
-          {lang === "de" ? "Kostenlose Bildschirm-Tools" : "Free screen tools"}
+          {lang === "de"
+            ? "Kostenlose Bildschirm-Tools"
+            : lang === "es"
+              ? "Herramientas de pantalla gratuitas"
+              : "Free screen tools"}
         </p>
         <ul className="mt-4 grid gap-2 text-sm text-zinc-400 sm:grid-cols-2">
           {ALL_TOOLS.map((tool) => (
             <li key={tool.href}>
               <Link href={tool.href} className="transition-colors hover:text-white">
-                {lang === "de" ? tool.de : tool.en}
+                {tool[lang]}
               </Link>
             </li>
           ))}
@@ -112,7 +157,9 @@ export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
           © {new Date().getFullYear()} PureBlack.screen · #000000 / #FFFFFF ·{" "}
           {lang === "de"
             ? "Kostenlos, ohne Wasserzeichen, ohne Anmeldung"
-            : "Free, no watermark, no sign-up"}
+            : lang === "es"
+              ? "Gratis, sin marcas de agua, sin registro"
+              : "Free, no watermark, no sign-up"}
         </p>
       </div>
     </footer>
@@ -128,7 +175,11 @@ export function RelatedTools({
   current?: string;
 }) {
   const title =
-    lang === "de" ? "Ähnliche kostenlose Tools" : "Related free tools";
+    lang === "de"
+      ? "Ähnliche kostenlose Tools"
+      : lang === "es"
+        ? "Herramientas gratuitas relacionadas"
+        : "Related free tools";
   return (
     <section className="border-t border-zinc-900">
       <div className="mx-auto max-w-4xl px-5 py-12">
@@ -140,7 +191,7 @@ export function RelatedTools({
               href={tool.href}
               className="rounded-full border border-zinc-800 px-4 py-2 text-sm text-zinc-300 transition-colors hover:border-zinc-600 hover:text-white"
             >
-              {lang === "de" ? tool.de : tool.en}
+              {tool[lang]}
             </Link>
           ))}
         </div>

@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     languages: {
       en: "/black-screen",
       de: "/de",
+      es: "/es",
       "x-default": "/black-screen",
     },
   },
@@ -190,10 +191,16 @@ export default function BlackScreenPage() {
               temporary full-display view this page creates — ideal for the
               black screen test and for hiding a bright player while audio
               keeps playing. A{" "}
-              <strong className="text-zinc-200">black background</strong> is a
-              reusable flat #000000 layer behind presentations, product photos
-              or screen recordings; the PNG buttons above give you that file
-              at Full HD or 4K. A{" "}
+              <Link
+                href="/black-background"
+                className="text-zinc-200 underline underline-offset-4"
+              >
+                black background
+              </Link>{" "}
+              is a reusable flat #000000 layer behind presentations, product
+              photos or screen recordings; the PNG buttons above give you that
+              file at Full HD or 4K, and the dedicated black background page
+              also covers the “00000” color search and design use cases. A{" "}
               <strong className="text-zinc-200">black wallpaper</strong> is the
               same image saved permanently as your phone wallpaper — head to
               the{" "}
@@ -210,6 +217,74 @@ export default function BlackScreenPage() {
               <span className="font-mono text-zinc-300">#000000</span>: very
               dark greys such as #0A0A0A still emit light, so they are neither
               a true blacksreen nor useful for OLED pixel tests.
+            </p>
+          </div>
+        </section>
+
+        <section className="border-t border-zinc-900 bg-zinc-950/40">
+          <div className="mx-auto max-w-4xl px-5 py-14">
+            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Step-by-step screen guides
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+              Detailed walkthroughs for the three most common black screen
+              use cases.
+            </p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+              {[
+                {
+                  href: "/tools/dead-pixel-test",
+                  title: "Dead Pixel Test",
+                  body: "A full color-cycle procedure to catch dead and stuck pixels before a warranty window closes.",
+                },
+                {
+                  href: "/tools/dim-screen",
+                  title: "Dim Screen",
+                  body: "Go darker than the lowest system brightness for nighttime phones and laptops.",
+                },
+                {
+                  href: "/tools/sleep",
+                  title: "Black Screen for Sleep",
+                  body: "Zero-light playback setup for music, podcasts and meditation at bedtime.",
+                },
+              ].map((guide) => (
+                <Link
+                  key={guide.href}
+                  href={guide.href}
+                  className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-5 transition-colors hover:border-zinc-600"
+                >
+                  <p className="text-sm font-semibold text-white">
+                    {guide.title}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-500">
+                    {guide.body}
+                  </p>
+                </Link>
+              ))}
+            </div>
+            <p className="mt-6 text-sm text-zinc-500">
+              Need the image as a file instead? Browse exact-resolution{" "}
+              <Link
+                href="/wallpaper/iphone-16-pro-max"
+                className="text-zinc-300 underline-offset-4 hover:underline"
+              >
+                iPhone
+              </Link>
+              ,{" "}
+              <Link
+                href="/wallpaper/android-qhd"
+                className="text-zinc-300 underline-offset-4 hover:underline"
+              >
+                Android
+              </Link>{" "}
+              and desktop black wallpapers, or get a reusable{" "}
+              <Link
+                href="/black-background"
+                className="text-zinc-300 underline-offset-4 hover:underline"
+              >
+                black background PNG
+              </Link>
+              .
             </p>
           </div>
         </section>

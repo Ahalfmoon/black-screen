@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import WallpaperDownloader from "@/components/WallpaperDownloader";
 import { SiteFooter, SiteHeader, RelatedTools } from "@/components/SiteChrome";
 import { FAQ_ITEMS } from "@/lib/faq";
@@ -29,6 +30,8 @@ export const metadata: Metadata = {
     languages: {
       en: "/",
       de: "/de",
+      es: "/es",
+      "x-default": "/",
     },
   },
   openGraph: {
@@ -394,6 +397,24 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <p className="mt-6 text-sm leading-relaxed text-zinc-500">
+              Need the image itself rather than a full-screen view? Get a
+              reusable{" "}
+              <Link
+                href="/black-background"
+                className="text-zinc-300 underline-offset-4 hover:underline"
+              >
+                black background #000000 (00000) PNG
+              </Link>{" "}
+              for slides and design, or explore softer dark tones in the{" "}
+              <Link
+                href="/shades/jet-black"
+                className="text-zinc-300 underline-offset-4 hover:underline"
+              >
+                black shades library
+              </Link>
+              .
+            </p>
           </div>
         </section>
 

@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     languages: {
       de: "/de",
       en: "/black-screen",
+      es: "/es",
       "x-default": "/black-screen",
     },
   },

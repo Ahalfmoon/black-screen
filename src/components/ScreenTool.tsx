@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { buildSolidPngBlob, downloadBlob } from "@/lib/solid-png";
 
 export type ScreenColor = "#000000" | "#FFFFFF";
-type Lang = "en" | "de";
+type Lang = "en" | "de" | "es";
 
 const LABELS = {
   en: {
@@ -32,6 +32,20 @@ const LABELS = {
       "1920 × 1080 · Full-HD Bildschirm",
       "3840 × 2160 · 4K Bildschirm",
       "1080 × 2340 · Android-Handy",
+      "1170 × 2532 · iPhone",
+    ],
+  },
+  es: {
+    open: "Abrir pantalla completa",
+    downloadTitle: "O descarga un PNG de color sólido",
+    exit: "Toca en cualquier lugar o pulsa Esc para salir",
+    black: "Negro #000000",
+    white: "Blanco #FFFFFF",
+    note: "Funciona al instante en el navegador · gratis · sin instalación",
+    sizes: [
+      "1920 × 1080 · Escritorio Full HD",
+      "3840 × 2160 · Escritorio 4K",
+      "1080 × 2340 · Móvil Android",
       "1170 × 2532 · iPhone",
     ],
   },
