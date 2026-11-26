@@ -6,7 +6,7 @@ import ColorDownloader, {
 import FaqSection, { FaqJsonLd } from "@/components/FaqSection";
 import { SiteFooter, SiteHeader, RelatedTools } from "@/components/SiteChrome";
 import type { FaqItem } from "@/lib/faq";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title:
@@ -95,7 +95,7 @@ export default function BlackBackgroundPage() {
     "@graph": [
       {
         "@type": "WebApplication",
-        name: "Black Background #000000 Generator",
+        name: SITE_NAME,
         url: `${SITE_URL}/black-background`,
         inLanguage: "en",
         applicationCategory: "UtilitiesApplication",

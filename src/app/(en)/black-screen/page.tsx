@@ -4,7 +4,7 @@ import ScreenTool from "@/components/ScreenTool";
 import FaqSection, { FaqJsonLd } from "@/components/FaqSection";
 import { SiteFooter, SiteHeader, RelatedTools } from "@/components/SiteChrome";
 import type { FaqItem } from "@/lib/faq";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title:
@@ -114,7 +114,7 @@ export default function BlackScreenPage() {
   const webAppJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: "Black Screen Online",
+    name: SITE_NAME,
     url: `${SITE_URL}/black-screen`,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "iOS, Android, Windows, macOS, Linux",

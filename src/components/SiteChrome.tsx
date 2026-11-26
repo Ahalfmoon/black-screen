@@ -24,9 +24,9 @@ const NAV = {
 const ALL_TOOLS = [
   {
     href: "/",
-    en: "Pure Black Wallpaper",
-    de: "Rein schwarze Wallpaper",
-    es: "Wallpaper negro puro",
+    en: "BlackScreenHub Home",
+    de: "BlackScreenHub Startseite",
+    es: "Inicio BlackScreenHub",
   },
   {
     href: "/black-screen",
@@ -46,6 +46,42 @@ const ALL_TOOLS = [
     de: "Schwarzer Hintergrund #000000",
     es: "Fondo negro #000000",
   },
+  {
+    href: "/solid-white-background",
+    en: "Solid White Background #FFFFFF",
+    de: "Weißer Hintergrund #FFFFFF",
+    es: "Fondo blanco sólido #FFFFFF",
+  },
+  {
+    href: "/hex-000000",
+    en: "Hex 000000 Color Reference",
+    de: "Farbwert 000000",
+    es: "Color hex 000000",
+  },
+  {
+    href: "/black-screen-4k",
+    en: "Black Screen 4K / 8K",
+    de: "Schwarzer Bildschirm 4K",
+    es: "Pantalla negra 4K",
+  },
+  {
+    href: "/black-screen-for-phone",
+    en: "Black Screen for Phone",
+    de: "Schwarzer Bildschirm Handy",
+    es: "Pantalla negra para celular",
+  },
+  {
+    href: "/monitor-test",
+    en: "Monitor Test",
+    de: "Monitor-Test",
+    es: "Test de monitor",
+  },
+  {
+    href: "/video-call-black-background",
+    en: "Video Call Black Background",
+    de: "Schwarzer Video-Hintergrund",
+    es: "Fondo negro para videollamadas",
+  },
   { href: "/es", en: "Español – Pantalla Negra", de: "Spanisch", es: "Inicio en español" },
   { href: "/de", en: "Deutsche Version", de: "Deutsch", es: "Versión en alemán" },
 ];
@@ -63,7 +99,7 @@ export function SiteHeader({
         <Link href={lang === "de" ? "/de" : "/"} className="flex items-center gap-2.5">
           <span className="inline-block h-4 w-4 rounded-sm border border-zinc-700 bg-black" />
           <span className="text-sm font-semibold tracking-tight text-white">
-            PureBlack<span className="text-zinc-500">.screen</span>
+            BlackScreen<span className="text-zinc-500">Hub</span>
           </span>
         </Link>
         <nav className="flex flex-wrap justify-end gap-x-5 gap-y-1 text-sm text-zinc-400">
@@ -154,7 +190,7 @@ export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
           </a>
         </div>
         <p className="mt-6 text-xs text-zinc-600">
-          © {new Date().getFullYear()} PureBlack.screen · #000000 / #FFFFFF ·{" "}
+          © {new Date().getFullYear()} BlackScreenHub · #000000 / #FFFFFF ·{" "}
           {lang === "de"
             ? "Kostenlos, ohne Wasserzeichen, ohne Anmeldung"
             : lang === "es"

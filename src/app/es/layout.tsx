@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   title: {
     default:
       "Pantalla Negra – Fondo #000000 a Pantalla Completa Gratis",
-    template: "%s · PureBlack.screen",
+    template: "%s · BlackScreenHub",
   },
   description:
     "Pantalla negra #000000 a pantalla completa con un clic: para celular, AMOLED, dormir y prueba de píxeles. Sal con Esc. Gratis, online y sin app.",

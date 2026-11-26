@@ -5,7 +5,7 @@ import ScreenTool from "@/components/ScreenTool";
 import FaqSection, { FaqJsonLd } from "@/components/FaqSection";
 import { SiteFooter, SiteHeader, RelatedTools } from "@/components/SiteChrome";
 import { USE_CASE_PAGES, findUseCase } from "@/lib/use-cases";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -48,7 +48,7 @@ export default async function UseCasePageRoute({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: page.h1,
+    name: SITE_NAME,
     url: `${SITE_URL}/tools/${page.slug}`,
     inLanguage: "en",
     applicationCategory: "UtilitiesApplication",

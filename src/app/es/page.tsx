@@ -4,7 +4,7 @@ import FaqSection, { FaqJsonLd } from "@/components/FaqSection";
 import { SiteFooter, SiteHeader, RelatedTools } from "@/components/SiteChrome";
 import type { FaqItem } from "@/lib/faq";
 import { ES_PAGES } from "@/lib/es-content";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 const USOS = [
   {
@@ -72,7 +72,7 @@ export default function EsHomePage() {
     "@graph": [
       {
         "@type": "WebApplication",
-        name: "Pantalla Negra",
+        name: SITE_NAME,
         url: `${SITE_URL}/es`,
         inLanguage: "es",
         applicationCategory: "UtilitiesApplication",

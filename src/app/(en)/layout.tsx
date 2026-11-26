@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   title: {
     default:
       "Pure Black Wallpaper #000000 — Free HD Download for iPhone & AMOLED",
-    template: "%s · PureBlack.screen",
+    template: "%s · BlackScreenHub",
   },
   openGraph: {
     type: "website",

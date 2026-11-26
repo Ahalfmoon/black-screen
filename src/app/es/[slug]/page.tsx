@@ -5,7 +5,7 @@ import ScreenTool from "@/components/ScreenTool";
 import FaqSection, { FaqJsonLd } from "@/components/FaqSection";
 import { SiteFooter, SiteHeader, RelatedTools } from "@/components/SiteChrome";
 import { ES_PAGES, findEsPage } from "@/lib/es-content";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -53,7 +53,7 @@ export default async function EsLongTailPage({
     "@graph": [
       {
         "@type": "WebApplication",
-        name: page.h1,
+        name: SITE_NAME,
         url: `${SITE_URL}/es/${page.slug}`,
         inLanguage: "es",
         applicationCategory: "UtilitiesApplication",

@@ -125,7 +125,7 @@ export default function Home() {
     "@graph": [
       {
         "@type": "WebApplication",
-        name: "Pure Black Wallpaper",
+        name: SITE_NAME,
         url: SITE_URL,
         applicationCategory: "UtilitiesApplication",
         operatingSystem: "iOS, Android, Windows, macOS",

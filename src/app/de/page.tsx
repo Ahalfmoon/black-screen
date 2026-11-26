@@ -2,7 +2,7 @@ import DeScreenTool from "@/components/DeScreenTool";
 import FaqSection, { FaqJsonLd } from "@/components/FaqSection";
 import { SiteFooter, SiteHeader, RelatedTools } from "@/components/SiteChrome";
 import type { FaqItem } from "@/lib/faq";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 const ANWENDUNGEN = [
   {
@@ -81,7 +81,7 @@ export default function DePage() {
     "@graph": [
       {
         "@type": "WebApplication",
-        name: "Schwarzer Bildschirm & Weißes Bild",
+        name: SITE_NAME,
         url: `${SITE_URL}/de`,
         inLanguage: "de",
         applicationCategory: "UtilitiesApplication",

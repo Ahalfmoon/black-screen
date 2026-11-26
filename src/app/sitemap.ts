@@ -97,6 +97,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // ---- English topical pages (no translated equivalents yet) ----
     page("/black-background", 0.85),
+    page("/solid-white-background", 0.85),
+    page("/hex-000000", 0.8),
+    page("/black-screen-4k", 0.75),
+    page("/black-screen-for-phone", 0.75),
+    page("/monitor-test", 0.75),
+    page("/video-call-black-background", 0.7),
 
     // ---- Black shade pages ----
     ...BLACK_SHADES.map((shade) =>
