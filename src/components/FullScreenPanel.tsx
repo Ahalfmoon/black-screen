@@ -10,7 +10,7 @@ const sizes = { HD: 1280, "Full HD": 1920, "QHD": 2560, "4K": 3840, "5K": 5120, 
 const formats = { PNG: "image/png", JPG: "image/jpeg", WebP: "image/webp" };
 const field = "mt-1 block w-full rounded-lg border border-zinc-700 bg-zinc-900 p-2 text-sm text-white";
 
-export default function FullScreenPanel({ initial = "#000000", compact = false }: { initial?: string; compact?: boolean }) {
+export default function FullScreenPanel({ initial = "#000000", compact = false, defaultOpen = false }: { initial?: string; compact?: boolean; defaultOpen?: boolean }) {
   const overlay = useRef<HTMLButtonElement>(null);
   const [hex, setHex] = useState(initial);
   const [ratio, setRatio] = useState("16:9");
@@ -99,7 +99,7 @@ export default function FullScreenPanel({ initial = "#000000", compact = false }
         <span className="rounded-full bg-white px-6 py-3 font-semibold text-black ring-1 ring-zinc-400">{compact ? "Enter full screen" : "Start fullscreen test"}</span>
       </button>
       <p className="my-3 text-center text-sm text-zinc-400">Click the preview to start · Arrow keys change colors · Click or Esc to exit</p>
-      <details open={!compact}>
+      <details open={!compact || defaultOpen}>
         <summary className={compact ? "cursor-pointer text-center text-sm text-zinc-300" : "hidden"}>Colors, timer and image downloads</summary>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {[...colors, ["Dark gray", "#1a1a1a"]].map(([label, value]) => (

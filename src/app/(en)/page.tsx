@@ -46,7 +46,7 @@ const faq = [
   },
   {
     question: "Can I download a 1920x1080 landscape image or a 9:16 portrait image?",
-    answer: "Expand Colors, timer and image downloads. Choose Full HD and 16:9 for a 1920 × 1080 landscape image or 9:16 for a 1080 × 1920 portrait image. Check the dimensions on the download button before saving.",
+    answer: "Open Colors, timer and image downloads. Choose Full HD and 16:9 for a 1920 × 1080 landscape image or 9:16 for a 1080 × 1920 portrait image. Check the dimensions on the download button before saving.",
   },
   {
     question: "Does this black screen website keep my device awake?",
@@ -67,7 +67,7 @@ export default function Home() {
       <main id="top" className="flex-1">
         <div className="mx-auto max-w-4xl px-5 pt-7">
           <h1 className="text-center text-[clamp(1.25rem,7vw,3rem)] font-bold tracking-tight text-white">Full Screen Black Screen</h1>
-          <FullScreenPanel compact />
+          <FullScreenPanel compact defaultOpen />
         </div>
         <article className="mx-auto max-w-4xl px-5 pb-14 leading-7 text-zinc-300 [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:border-t [&_h2]:border-zinc-800 [&_h2]:pt-7 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_h3]:mt-6 [&_h3]:font-semibold [&_h3]:text-white [&_p]:mt-3">
           <h2>Full Black Screen</h2>
