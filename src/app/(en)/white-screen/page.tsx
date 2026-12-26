@@ -7,22 +7,8 @@ import type { FaqItem } from "@/lib/faq";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title:
-    "White Screen Online — Plain Whitescreen at Full Brightness (#FFFFFF)",
-  description:
-    "Free online white screen: turn any monitor or phone into a plain #FFFFFF whitescreen at full brightness. Perfect for cleaning dust, the white screen test, lighting and the white-out-screen effect. No download.",
-  keywords: [
-    "white screen",
-    "whitescreen",
-    "white screen online",
-    "full brightness",
-    "white out screen",
-    "plain white screen",
-    "white screen test",
-    "screens white",
-    "white background",
-    "#ffffff screen",
-  ],
+  title: "Bright White Screen | Blank White Screen Online",
+  description: "Open a blank white screen for lighting, tracing or checking a display. Get a pure white #FFFFFF background or download a white PNG.",
   alternates: {
     canonical: "/white-screen",
     languages: {
@@ -33,10 +19,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     url: "/white-screen",
-    title:
-      "White Screen Online — Plain Whitescreen at Full Brightness (#FFFFFF)",
-    description:
-      "A plain #FFFFFF whitescreen at full brightness: clean dust, run the white screen test, or use your display as a light. Free, no download.",
+    title: "Bright White Screen | Blank White Screen Online",
+    description: "Open a blank white screen for lighting, tracing or checking a display. Get a pure white #FFFFFF background or download a white PNG.",
   },
 };
 
@@ -141,17 +125,8 @@ export default function WhiteScreenPage() {
             <span className="h-1.5 w-1.5 rounded-full bg-white ring-1 ring-zinc-600" />
             Whitescreen · #FFFFFF · Full brightness
           </p>
-          <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-            White Screen Online — a Plain Whitescreen at Full Brightness
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">
-            Turn any display into a{" "}
-            <strong className="text-zinc-200">plain white screen</strong> in
-            one click — pure <span className="font-mono">#FFFFFF</span>, edge
-            to edge, at full brightness. Use the whitescreen to clean dust,
-            run a white screen test, light a scene or white out everything
-            else. Free, no download.
-          </p>
+          <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">Bright White Screen</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">Open a blank white screen for soft lighting, tracing or spotting dust. To make the white screen brighter, adjust your device brightness. The page sets the color to #FFFFFF and leaves your brightness settings alone.</p>
           <div className="mt-8">
             <ScreenTool color="#FFFFFF" />
           </div>

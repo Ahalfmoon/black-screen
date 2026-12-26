@@ -1,11 +1,13 @@
+import { screenPages } from "@/lib/screen-colors";
 import Link from "next/link";
 
 type Lang = "en" | "de" | "es";
 
 const NAV = {
   en: [
-    { href: "/", label: "Black Wallpaper" },
-    { href: "/black-screen", label: "Black Screen" },
+    { href: "/", label: "Black Screen" },
+    { href: "/full-screen-black-png", label: "Black Screen Image" },
+    { href: "/monitor-test", label: "Screen Test" },
     { href: "/white-screen", label: "White Screen" },
   ],
   de: [
@@ -24,13 +26,13 @@ const NAV = {
 const ALL_TOOLS = [
   {
     href: "/",
-    en: "BlackScreenHub Home",
+    en: "Black Screen Online",
     de: "BlackScreenHub Startseite",
     es: "Inicio BlackScreenHub",
   },
   {
     href: "/black-screen",
-    en: "Black Screen – full screen black",
+    en: "Black Screen Guide",
     de: "Schwarzer Bildschirm (Vollbild)",
     es: "Pantalla negra en pantalla completa",
   },
@@ -172,6 +174,14 @@ export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
             </li>
           ))}
         </ul>
+        {lang === "en" && (
+          <nav aria-label="Screen colors and tools" className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm text-zinc-400">
+            {screenPages.map(([slug, name]) => <Link className="hover:text-white" key={slug} href={"/" + slug}>{name}</Link>)}
+            <Link href="/black-screen-clock">Timer</Link>
+            <Link href="/black-screen#cleaning">Screen cleaning</Link>
+            <Link href="/monitor-test">Backlight bleed test</Link>
+          </nav>
+        )}
         <div className="mt-8">
           <a
             href="https://startupfa.st"

@@ -1,3 +1,4 @@
+import { screenPages } from "@/lib/screen-colors";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { BLACK_SHADES } from "@/lib/black-shades";
@@ -5,7 +6,16 @@ import { ES_PAGES } from "@/lib/es-content";
 import { USE_CASE_PAGES } from "@/lib/use-cases";
 import { DEVICE_GROUPS } from "@/lib/wallpaper-sizes";
 
-const now = new Date();
+const previous = "2026-11-26";
+const updated = "2026-12-25";
+const revised = new Set([
+  ...screenPages.map(([slug]) => "/" + slug),
+  "/full-screen-black-png", "/1080p-black-screen",
+  "/black-background", "/hex-000000", "/shades/jet-black",
+  "/monitor-test", "/black-screen-4k", "/black-screen-for-phone",
+  "/video-call-black-background", "/tools/dead-pixel-test",
+  "/black-screen-clock", "/black-screen-with-text", "/black-screen-flash",
+]);
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -13,7 +23,7 @@ type Entry = MetadataRoute.Sitemap[number];
 function page(path: string, priority = 0.7): Entry {
   return {
     url: `${SITE_URL}${path}`,
-    lastModified: now,
+    lastModified: revised.has(path) ? updated : previous,
     changeFrequency: "monthly",
     priority,
   };
@@ -28,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ---- Language hubs with full hreflang triangles ----
     {
       url: SITE_URL,
-      lastModified: now,
+      lastModified: updated,
       changeFrequency: "weekly",
       priority: 1,
       alternates: {
@@ -42,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/black-screen`,
-      lastModified: now,
+      lastModified: updated,
       changeFrequency: "monthly",
       priority: 0.9,
       alternates: {
@@ -56,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/white-screen`,
-      lastModified: now,
+      lastModified: updated,
       changeFrequency: "monthly",
       priority: 0.9,
       alternates: {
@@ -68,7 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/de`,
-      lastModified: now,
+      lastModified: previous,
       changeFrequency: "monthly",
       priority: 0.8,
       alternates: {
@@ -82,7 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/es`,
-      lastModified: now,
+      lastModified: previous,
       changeFrequency: "monthly",
       priority: 0.9,
       alternates: {
@@ -96,6 +106,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
 
     // ---- English topical pages (no translated equivalents yet) ----
+    ...screenPages.map(([slug]) => page("/" + slug)),
+    page("/full-screen-black-png", 0.8),
+    page("/1080p-black-screen", 0.8),
+    page("/black-screen-clock"),
+    page("/black-screen-with-text"),
+    page("/black-screen-flash"),
     page("/black-background", 0.85),
     page("/solid-white-background", 0.85),
     page("/hex-000000", 0.8),

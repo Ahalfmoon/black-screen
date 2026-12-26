@@ -14,9 +14,9 @@ export type UseCasePage = {
 export const USE_CASE_PAGES: UseCasePage[] = [
   {
     slug: "dead-pixel-test",
-    h1: "Dead Pixel Test",
+    h1: "Dead Pixel Test for OLED and LCD Screens",
     title:
-      "Dead Pixel Test — Free Online Screen Check with Black, White & RGB",
+      "Dead Pixel Test | Black Screen OLED Test & RGB",
     description:
       "Check any monitor, phone or TV for dead and stuck pixels in two minutes: full-screen black, white, red, green and blue test fields, no install or app required.",
     keywords: [
@@ -27,16 +27,16 @@ export const USE_CASE_PAGES: UseCasePage[] = [
       "monitor test online",
     ],
     intro: [
-      "A dead pixel never lights up and shows as a permanent dark dot, while a stuck pixel stays locked on one color and glows against a black field. This test cycles full-screen solid colors so either defect becomes obvious in minutes, on any display with a browser.",
+      "A dead pixel never lights up and shows as a permanent dark dot, while a stuck pixel stays locked on one color and glows against a black field. Choose between full-screen solid colors so either defect becomes obvious in minutes, on any display with a browser.",
       "Run it before the return window of a new monitor or phone closes, and again when buying a second-hand device.",
     ],
     sections: [
       {
-        h2: "How to run the dead pixel test",
-        paragraphs: [],
+        h2: "How to run a black screen OLED test",
+        paragraphs: ["Start with black to spot pixels that stay lit on an OLED panel. Then check white and each RGB color separately to isolate a faulty subpixel."],
         steps: [
           "Dim the room and clean the screen so dust is not mistaken for a defect.",
-          "Open the full black screen below and scan slowly for glowing dots (stuck pixels) and edge glow (backlight bleed).",
+          "Open the full black screen and scan slowly for glowing dots (stuck pixels) and edge glow (backlight bleed).",
           "Repeat with the white screen, then red, green and blue: a dot that stays dark on every color is a dead pixel.",
           "Mark suspect positions with a piece of tape on the bezel and verify them again after a few minutes.",
         ],

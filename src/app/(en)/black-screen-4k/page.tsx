@@ -9,24 +9,13 @@ import type { FaqItem } from "@/lib/faq";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title:
-    "Black Screen 4K — 3840x2160 (and 8K) Pure Black Display & PNG",
-  description:
-    "A true 4K black screen at 3840x2160 for UHD monitors, TVs and projectors, plus 5K and 8K downloads. Strict #000000, pixel-perfect, free — no upscaling blur or watermark.",
-  keywords: [
-    "black screen 4k",
-    "4k black screen",
-    "3840x2160 black screen",
-    "8k black screen",
-    "black screen for 4k monitor",
-    "uhd black background",
-  ],
+  title: "Black Screen 4K | UHD, 5K and 8K PNGs",
+  description: "Download a 4K black screen (3840 × 2160) or choose a 5K or 8K background. Free solid black PNGs for video, monitors and TVs.",
   alternates: { canonical: "/black-screen-4k" },
   openGraph: {
     url: "/black-screen-4k",
-    title: "Black Screen 4K — 3840x2160 Pure Black Display & PNG",
-    description:
-      "Pixel-perfect #000000 at native 4K, 5K and 8K resolutions for UHD monitors, TVs and projectors.",
+    title: "Black Screen 4K | UHD, 5K and 8K PNGs",
+    description: "Download a 4K black screen (3840 × 2160) or choose a 5K or 8K background. Free solid black PNGs for video, monitors and TVs.",
   },
 };
 
@@ -34,14 +23,14 @@ const SIZES: DownloadSize[] = [
   { id: "4k", w: 3840, h: 2160, label: "3840 × 2160 · 4K UHD (most common)" },
   { id: "5k", w: 5120, h: 2880, label: "5120 × 2880 · 5K iMac / ultrawide" },
   { id: "8k", w: 7680, h: 4320, label: "7680 × 4320 · 8K UHD TV" },
-  { id: "fhd", w: 1920, h: 1080, label: "1920 × 1080 · Full HD fallback" },
+  { id: "fhd", w: 1920, h: 1080, label: "1920 × 1080 · 1080p Full HD" },
 ];
 
 const FAQ: FaqItem[] = [
   {
     question: "Why do I need a 4K-specific black screen instead of a 1080p one?",
     answer:
-      "A 1920×1080 image shown on a 3840×2160 display is upscaled 4× by the monitor or TV, which can introduce scaling artifacts and uneven pixels during panel tests. A native 3840×2160 black image maps 1:1 to every physical pixel, so dead-pixel checks and backlight-bleed tests are accurate.",
+      "A solid black image stays black when scaled. Matching the image to your project keeps the frame dimensions consistent when you add text or other layers.",
   },
   {
     question: "Is the 4K black image really #000000?",
@@ -101,16 +90,8 @@ export default function BlackScreen4kPage() {
             <span className="h-1.5 w-1.5 rounded-full bg-black ring-1 ring-zinc-600" />
             Native 4K / 5K / 8K · no upscaling
           </p>
-          <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-            Black Screen 4K
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">
-            A pixel-perfect pure black display at{" "}
-            <strong className="text-zinc-200">3840 × 2160</strong> — and 5K/8K
-            options for larger panels. Built for UHD monitors, 4K TVs,
-            projectors and home-theater calibration, where a stretched 1080p
-            black image would undermine the test.
-          </p>
+          <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">4K Black Screen Images</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">Choose a <Link className="underline" href="/1080p-black-screen">1080p black screen</Link> for a Full HD video timeline or 4K for a UHD project. Both PNGs use the same solid #000000. Matching your frame size avoids resizing when you import the image.</p>
 
           <div className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-5 shadow-2xl shadow-black/60 sm:p-7">
             <div className="flex h-40 items-center justify-center rounded-xl border border-zinc-800 bg-black sm:h-48">
@@ -134,18 +115,10 @@ export default function BlackScreen4kPage() {
               Why resolution matters for a black test screen
             </h2>
             <p className="mt-4 leading-relaxed text-zinc-400">
-              On a solid color it is tempting to think any file size works. It
-              does not for testing: when a 1080p image reaches a 4K panel, the
-              display&apos;s scaler invents the missing three quarters of the
-              pixels, and tiny defects can hide between interpolated cells.
-              Native 3840×2160 content addresses every physical pixel directly,
-              which is what service centers use when they run panel diagnostics.
+              A 3840 × 2160 image fits a UHD video timeline without scaling. Matching dimensions is especially useful when you add graphics or titles over the black layer.
             </p>
             <p className="mt-4 leading-relaxed text-zinc-400">
-              The same logic applies to projector focus and uniformity checks:
-              a native-resolution black field exposes hotspots, dust blobs and
-              edge glow without resampling noise. For phone panels use the
-              dedicated{" "}
+              For phone panels use the dedicated{" "}
               <Link
                 href="/black-screen-for-phone"
                 className="text-zinc-200 underline-offset-4 hover:underline"

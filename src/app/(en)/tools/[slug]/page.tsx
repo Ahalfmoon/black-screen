@@ -92,7 +92,7 @@ export default async function UseCasePageRoute({
           ))}
 
           <div className="mt-8">
-            <ScreenTool color="#000000" lang="en" />
+            <ScreenTool mode={page.slug === "dead-pixel-test" ? "pixels" : undefined} color="#000000" lang="en" />
           </div>
         </section>
 

@@ -8,7 +8,7 @@ export const size = {
 export const contentType = "image/png";
 
 export const alt =
-  "BlackScreenHub — pure black wallpaper #000000, free HD download for iPhone & AMOLED";
+  "BlackScreenHub — Full Screen Black Screen and Display Tests";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -51,7 +51,7 @@ export default function OpengraphImage() {
           BlackScreenHub
         </div>
         <div style={{ fontSize: 34, color: "#a1a1aa", marginTop: 20 }}>
-          iPhone · Android AMOLED · Desktop — exact resolution
+          Full Screen Black Screen · Display Tests
         </div>
       </div>
     ),

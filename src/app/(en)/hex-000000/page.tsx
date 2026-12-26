@@ -10,12 +10,11 @@ import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title:
-    "Hex 000000 Color — #000000 / 00000 / RGB 0,0,0 Black Reference & PNG",
+    "Hex 000000 — RGB, HSL and CMYK Values",
   description:
-    "The complete reference for hex color 000000: #000000, shorthand 000 and 000000, RGB 0,0,0, HSL, CMYK and decimal values, plus free solid black PNG downloads in any resolution.",
+    "The complete reference for hex color 000000: #000000, CSS shorthand #000, RGB 0,0,0, HSL, CMYK and decimal values, plus free solid black PNG downloads in any resolution.",
   keywords: [
     "000000",
-    "00000",
     "#000000",
     "hex 000000",
     "rgb 0 0 0",
@@ -27,7 +26,7 @@ export const metadata: Metadata = {
     url: "/hex-000000",
     title: "Hex 000000 — #000000 Black Color Reference & PNG",
     description:
-      "Every notation for pure black: #000000, 000000, 00000, RGB 0,0,0, HSL and CMYK, with free solid-color PNG downloads.",
+      "Every notation for pure black: #000000, #000, RGB 0,0,0, HSL and CMYK, with free solid-color PNG downloads.",
   },
 };
 
@@ -40,7 +39,7 @@ const SIZES: DownloadSize[] = [
 
 const NOTATIONS = [
   { system: "HEX (full)", value: "#000000" },
-  { system: "HEX (shorthand)", value: "#000 / written as 00000 in searches" },
+  { system: "HEX (shorthand)", value: "#000" },
   { system: "Six-digit search form", value: "000000" },
   { system: "RGB", value: "rgb(0, 0, 0)" },
   { system: "RGBA (fully opaque)", value: "rgba(0, 0, 0, 1)" },
@@ -55,12 +54,12 @@ const FAQ: FaqItem[] = [
   {
     question: "What color is hex 000000?",
     answer:
-      "Hex 000000 — written #000000 with the hash, or searched as 000000 and 00000 — is pure black. Each pair of digits controls red, green and blue respectively, and all three are at zero (RGB 0,0,0), meaning no light is emitted by any channel.",
+      "Hex 000000 is pure black. Each pair of digits controls red, green and blue respectively, and all three are at zero (RGB 0,0,0), meaning no light is emitted by any channel.",
   },
   {
     question: "Are 000, 000000 and #000000 the same color?",
     answer:
-      "Yes. #000 is the valid three-digit CSS shorthand that expands to #000000; “000000” and “00000” are the same six-digit value typed without the hash in search boxes or design tools. All resolve to RGB 0,0,0 — the deepest black a screen can represent.",
+      "In CSS, #000 expands to #000000. Both represent pure black. If a design tool supplies the hash sign, enter 000000 in its hex field.",
   },
   {
     question: "What is the RGB, HSL and CMYK of #000000?",
@@ -120,7 +119,6 @@ export default function Hex000000Page() {
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">
             Everything about the color searched as{" "}
-            <strong className="text-zinc-200">00000</strong>,{" "}
             <strong className="text-zinc-200">000000</strong> and{" "}
             <strong className="text-zinc-200">#000000</strong>: every
             notation designers actually use, what it means on different
@@ -197,7 +195,7 @@ export default function Hex000000Page() {
                 href="/black-background"
                 className="text-zinc-300 underline-offset-4 hover:underline"
               >
-                black background #000000
+                black background 00000
               </Link>
               .
             </p>

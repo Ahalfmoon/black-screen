@@ -160,7 +160,7 @@ export default async function ShadePage({
                 href="/black-background"
                 className="text-zinc-200 underline-offset-4 hover:underline"
               >
-                Get strict #000000 here
+                {shade.slug === "jet-black" ? "black background 00000" : "Get strict #000000 here"}
               </Link>
               .
             </p>

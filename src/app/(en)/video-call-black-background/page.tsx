@@ -9,24 +9,13 @@ import type { FaqItem } from "@/lib/faq";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title:
-    "Video Call Black Background — Zoom, Teams & Meet Virtual Backdrop",
-  description:
-    "Download a solid black virtual background for Zoom, Microsoft Teams and Google Meet. Clean #000000 1080p/720p PNG that hides the room, looks professional and needs no green screen.",
-  keywords: [
-    "video call black background",
-    "zoom black background",
-    "teams virtual background black",
-    "google meet black background",
-    "black virtual background",
-    "professional video backdrop",
-  ],
+  title: "Black Screen for Video Calls | Zoom, Teams & Meet",
+  description: "Download a black background for Zoom, Teams or Google Meet. Use a plain 16:9 PNG behind your camera or share a blank screen during a call.",
   alternates: { canonical: "/video-call-black-background" },
   openGraph: {
     url: "/video-call-black-background",
-    title: "Video Call Black Background — Zoom, Teams & Meet",
-    description:
-      "Solid #000000 virtual backdrop PNG in 1080p and 720p, ready for Zoom, Teams and Meet without a green screen.",
+    title: "Black Screen for Video Calls | Zoom, Teams & Meet",
+    description: "Download a black background for Zoom, Teams or Google Meet. Use a plain 16:9 PNG behind your camera or share a blank screen during a call.",
   },
 };
 
@@ -118,15 +107,8 @@ export default function VideoCallBlackBackgroundPage() {
             <span className="h-1.5 w-1.5 rounded-full bg-black ring-1 ring-zinc-600" />
             Zoom · Teams · Meet · no green screen
           </p>
-          <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-            Video Call Black Background
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">
-            A clean, flat #000000 virtual backdrop for your next meeting —
-            hides the room, looks deliberate and professional, and uploads in
-            seconds. Sized to the exact 16:9 camera format Zoom, Teams and Meet
-            expect, with no green screen required.
-          </p>
+          <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">Black Screen for Video Calls</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">For a black background behind you, download a 16:9 PNG and add it as a virtual background before joining. To show everyone an all black page during a break, share a tab with <Link className="underline" href="/">the full-screen tool</Link> instead.</p>
 
           <div className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-5 shadow-2xl shadow-black/60 sm:p-7">
             <div className="flex aspect-video items-center justify-center rounded-xl border border-zinc-800 bg-black">

@@ -1,3 +1,4 @@
+import ScreenTool from "@/components/ScreenTool";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ColorDownloader, {
@@ -9,24 +10,13 @@ import type { FaqItem } from "@/lib/faq";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title:
-    "Black Screen for Phone — iPhone & Android Black Wallpaper (Exact Sizes)",
-  description:
-    "Turn any phone screen fully black: exact-resolution #000000 PNGs for iPhone 16/15/14 and Android AMOLED flagships, plus one-tap full-screen mode. Saves OLED battery, no app.",
-  keywords: [
-    "black screen for phone",
-    "black screen for mobile",
-    "phone black screen",
-    "black wallpaper for phone",
-    "iphone black screen",
-    "android black screen amoled",
-  ],
+  title: "Black Screen for Phone | iPhone & Android",
+  description: "Open a black screen on your phone or save a pure black wallpaper for iPhone, Android and AMOLED displays.",
   alternates: { canonical: "/black-screen-for-phone" },
   openGraph: {
     url: "/black-screen-for-phone",
-    title: "Black Screen for Phone — iPhone & Android Exact Sizes",
-    description:
-      "Native-resolution pure black PNGs and one-tap full screen for iPhone and Android AMOLED phones.",
+    title: "Black Screen for Phone | iPhone & Android",
+    description: "Open a black screen on your phone or save a pure black wallpaper for iPhone, Android and AMOLED displays.",
   },
 };
 
@@ -102,15 +92,8 @@ export default function BlackScreenForPhonePage() {
             <span className="h-1.5 w-1.5 rounded-full bg-black ring-1 ring-zinc-600" />
             iPhone · Android · no app
           </p>
-          <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-            Black Screen for Phone
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">
-            One-tap full-screen black and native-resolution #000000 wallpapers
-            for iPhone and Android. Every size below matches a real phone
-            panel pixel-for-pixel — no zoom, no crop, no grey upscaling around
-            the camera cutout.
-          </p>
+          <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">Black Screen for iPhone and Android</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">Tap to fill your phone browser with black. Tap again to return. If browser controls remain visible, download a portrait PNG and open it in your photo viewer to hide the controls.</p><div className="mt-6"><ScreenTool color="#000000" /></div>
 
           <div className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-5 shadow-2xl shadow-black/60 sm:p-7">
             <div className="mx-auto flex h-56 w-32 items-center justify-center rounded-2xl border border-zinc-800 bg-black sm:h-64">

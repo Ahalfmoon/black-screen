@@ -10,24 +10,13 @@ import type { FaqItem } from "@/lib/faq";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title:
-    "Monitor Test — Check Dead Pixels, Backlight Bleed & Uniformity Online",
-  description:
-    "Free online monitor test: full-screen black and white fields to detect dead pixels, stuck pixels, backlight bleed and brightness uniformity on any LCD, OLED or 4K display.",
-  keywords: [
-    "monitor test",
-    "monitor dead pixel test",
-    "backlight bleed test",
-    "screen uniformity test",
-    "lcd test online",
-    "oled panel test",
-  ],
+  title: "Black Screen Test for Backlight Bleed & Pixels",
+  description: "Run a black screen test for glowing pixels and backlight bleed. Compare a white field to check for dark spots and uneven brightness.",
   alternates: { canonical: "/monitor-test" },
   openGraph: {
     url: "/monitor-test",
-    title: "Monitor Test — Dead Pixels, Backlight Bleed & Uniformity",
-    description:
-      "Full-screen black and white test fields to inspect any monitor or TV for panel defects, no install required.",
+    title: "Black Screen Test for Backlight Bleed & Pixels",
+    description: "Run a black screen test for glowing pixels and backlight bleed. Compare a white field to check for dark spots and uneven brightness.",
   },
 };
 
@@ -101,15 +90,8 @@ export default function MonitorTestPage() {
             <span className="h-1.5 w-1.5 rounded-full bg-black ring-1 ring-zinc-600" />
             LCD · OLED · 4K TV · no install
           </p>
-          <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-            Monitor Test
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">
-            Two full-screen test fields — pure black and pure white — to expose
-            dead pixels, stuck pixels, backlight bleed and uniformity problems
-            on any monitor, laptop or TV. Runs entirely in the browser, so it
-            works the moment a new panel comes out of the box.
-          </p>
+          <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">Black Screen Test for Monitors and TVs</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">Start with black at your usual brightness in a dim room. Look for bright dots and lighter patches near the edges. Switch to white to find dark pixels, then clean the panel and check the same spots again.</p>
 
           <div className="mt-8 space-y-6">
             <div className="rounded-2xl border border-zinc-800 bg-zinc-950/80 p-5 sm:p-7">

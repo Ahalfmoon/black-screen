@@ -61,9 +61,11 @@ const SIZES: { id: string; w: number; h: number }[] = [
 export default function ScreenTool({
   color,
   lang = "en",
+  mode,
   onColorChange,
 }: {
   color: ScreenColor;
+  mode?: "text" | "clock" | "flash" | "pixels";
   lang?: Lang;
   onColorChange?: (color: ScreenColor) => void;
 }) {
@@ -73,9 +75,37 @@ export default function ScreenTool({
   const isDark = color === "#000000";
   const t = LABELS[lang];
 
+
+  const [message, setMessage] = useState("Back in 5 minutes");
+  const [minutes, setMinutes] = useState("5");
+  const [deadline, setDeadline] = useState(0);
+  const [now, setNow] = useState(0);
+  const [field, setField] = useState<string>(color);
+  const remaining = Math.max(0, Math.ceil((deadline - now) / 1000));
+  const time = deadline
+    ? [Math.floor(remaining / 60), remaining % 60].map(v => String(v).padStart(2, "0")).join(":")
+    : new Date(now).toLocaleTimeString([], {hour12:false});
+
+  useEffect(() => {
+    if (!full) return;
+    function escape(e: KeyboardEvent) {
+      if (e.key === "Escape") closeFullscreen();
+    }
+    window.addEventListener("keydown", escape);
+    const tick = mode === "clock" ? setInterval(() => setNow(Date.now()), 250) : undefined;
+    const pulse = mode === "flash" ? setTimeout(() => setField("#ffffff"), 2000) : undefined;
+    const reset = mode === "flash" ? setTimeout(() => setField("#000000"), 2400) : undefined;
+    return () => {
+      window.removeEventListener("keydown", escape);
+      clearInterval(tick);
+      clearTimeout(pulse);
+      clearTimeout(reset);
+    };
+  }, [full, mode]);
+
   // Sync with browser-native fullscreen exits (Esc key).
   useEffect(() => {
-    const onChange = () => setFull(Boolean(document.fullscreenElement));
+    const onChange = () => setFull(document.fullscreenElement === fsRef.current);
     document.addEventListener("fullscreenchange", onChange);
     return () => document.removeEventListener("fullscreenchange", onChange);
   }, []);
@@ -90,7 +120,11 @@ export default function ScreenTool({
     };
   }, [full]);
 
-  async function openFullscreen() {
+  async function openFullscreen(background: string = color, duration = 0) {
+    const start = Date.now();
+    setField(background);
+    setNow(start);
+    setDeadline(duration ? start + duration * 60000 : 0);
     // Show the overlay immediately — it also works as a fallback on iPhone
     // Safari, which does not support the Fullscreen API on plain elements.
     setFull(true);
@@ -161,20 +195,29 @@ export default function ScreenTool({
         </div>
       )}
 
-      {/* Colour preview + primary action */}
+      <p className="text-center text-xs text-zinc-500">{t.exit}</p>
       <div
-        className={`mt-4 flex h-52 items-center justify-center rounded-xl border sm:h-64 ${
+        className={`mt-4 flex min-h-52 flex-wrap items-center justify-center gap-3 p-4 rounded-xl border sm:h-64 ${
           isDark ? "border-zinc-800 bg-black" : "border-zinc-200 bg-white"
         }`}
       >
-        <button
-          onClick={openFullscreen}
+        {mode === "text" && <input aria-label="Your message" maxLength={100} className="w-full rounded-lg border border-zinc-700 p-3 text-center text-white" value={message} onChange={e => setMessage(e.target.value)} />}
+        {mode === "clock" && <div className="flex w-full flex-wrap items-center justify-center gap-3">
+          <label>Minutes <input type="number" min="1" max="180" className="w-20 rounded border border-zinc-700 p-2" value={minutes} onChange={e => setMinutes(e.target.value)} /></label>
+          <button className="rounded-full border px-4 py-2 disabled:opacity-40" disabled={!Number.isInteger(+minutes) || +minutes < 1 || +minutes > 180} onClick={() => openFullscreen(color, +minutes)}>Start timer</button>
+        </div>}
+        {mode === "pixels" && ["Black", "White", "Red", "Green", "Blue"].map((name,i) => (
+          <button className="rounded-full border border-zinc-600 px-4 py-2 hover:bg-zinc-800" key={name} onClick={() => openFullscreen(["#000000","#ffffff","#ff0000","#00ff00","#0000ff"][i])}>{name}</button>
+        ))}
+        {mode !== "pixels" && <button
+          disabled={mode === "text" && !message.trim()}
+          onClick={() => openFullscreen()}
           className={`rounded-full px-7 py-3.5 text-sm font-semibold transition-opacity hover:opacity-90 ${
             isDark ? "bg-white text-black" : "bg-black text-white"
           }`}
         >
-          {t.open}
-        </button>
+          {mode === "clock" ? "Show clock" : mode === "flash" ? "Start one flash" : t.open}
+        </button>}
       </div>
 
       {/* Downloads */}
@@ -231,17 +274,11 @@ export default function ScreenTool({
           type="button"
           aria-label={t.exit}
           onClick={closeFullscreen}
-          className={`fixed inset-0 z-[100] h-full w-full cursor-default ${
-            isDark ? "bg-black" : "bg-white"
-          }`}
+          style={{ backgroundColor: field }}
+          className="fixed inset-0 z-[100] h-full w-full cursor-none overflow-auto break-words px-[5vw] text-center text-white"
         >
-          <span
-            className={`pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 text-xs ${
-              isDark ? "text-zinc-700" : "text-zinc-300"
-            }`}
-          >
-            {t.exit}
-          </span>
+          {mode === "text" && <span style={{fontSize: "min(8vw, 9vh)"}}>{message}</span>}
+          {mode === "clock" && <span className="font-mono text-[min(16vw,40vh)]">{time}</span>}
         </button>
       )}
     </div>

@@ -8,31 +8,16 @@ import { SiteFooter, SiteHeader, RelatedTools } from "@/components/SiteChrome";
 import type { FaqItem } from "@/lib/faq";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 
+const title = "Black Background 00000 — Solid #000000 PNG";
+const description =
+  "Download a black background 00000 PNG for HD, 4K or phone screens. Check the RGB and HSL values for pure black and learn when to use #000 or #000000.";
+
 export const metadata: Metadata = {
-  title:
-    "Black Background #000000 — Plain Solid Black Background (00000) Free",
-  description:
-    "Get a plain solid black background in strict #000000 (RGB 0,0,0 — the black background 00000 search). Free PNG in HD, 4K and phone sizes for design, slides and OLED screens.",
-  keywords: [
-    "black background",
-    "black background 00000",
-    "black background #000000",
-    "solid black background",
-    "plain black background",
-    "pure black background",
-    "00000 background",
-    "black background png",
-  ],
-  alternates: {
-    canonical: "/black-background",
-  },
-  openGraph: {
-    url: "/black-background",
-    title:
-      "Black Background #000000 — Plain Solid Black Background Free",
-    description:
-      "Strict RGB 0,0,0 solid black background PNG in HD, 4K and phone resolutions. Free, no watermark, generated in your browser.",
-  },
+  title: { absolute: title },
+  description,
+  keywords: ["black background 00000", "solid black background PNG", "pure black #000000"],
+  alternates: { canonical: "/black-background" },
+  openGraph: { url: "/black-background", title, description },
 };
 
 const SIZES: DownloadSize[] = [
@@ -63,14 +48,9 @@ const USES = [
 
 const FAQ: FaqItem[] = [
   {
-    question: "What is the black background 00000 color?",
+    question: "How can I check a black background 00000 PNG?",
     answer:
-      "“00000” is shorthand for the hex color #000000, the deepest possible black: red, green and blue channels all at zero (RGB 0,0,0). People searching “black background 00000” are looking for a truly plain black image rather than a dark grey, and every PNG generated here is exactly RGB 0,0,0.",
-  },
-  {
-    question: "Is this black background really pure #000000?",
-    answer:
-      "Yes. Each PNG is filled pixel-by-pixel with #000000 at the moment you download it — no gradients, no compression artifacts, no hidden grey. You can verify it with the eyedropper tool in any image editor: it will report RGB 0,0,0 anywhere on the file.",
+      "Open the downloaded PNG in an image editor and sample the corners and center with the eyedropper. Each sample should read RGB 0, 0, 0.",
   },
   {
     question: "What size should I download?",
@@ -123,17 +103,15 @@ export default function BlackBackgroundPage() {
         <section className="mx-auto max-w-4xl px-5 pb-14 pt-12 sm:pt-16">
           <p className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs font-medium text-zinc-400">
             <span className="h-1.5 w-1.5 rounded-full bg-black ring-1 ring-zinc-600" />
-            Strict RGB 0,0,0 · the “black background 00000” standard
+            Solid PNG · HD, 4K and phone sizes
           </p>
           <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-            Black Background #000000
+            Black Background 00000 (#000000)
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zinc-400">
-            A plain, solid black background in true{" "}
-            <strong className="text-zinc-200">#000000</strong> — the color
-            also searched as <strong className="text-zinc-200">00000</strong>{" "}
-            or RGB 0,0,0. No gradient, no texture, no watermark: pick a size
-            and the PNG is generated instantly in your browser.
+            Looking for “black background 00000”? Download a solid black PNG
+            for slides, video or wallpaper. Every pixel is <strong className="text-white">#000000</strong>,
+            with no texture, gradient or watermark. For CSS, use #000 or #000000.
           </p>
 
           <div className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-5 shadow-2xl shadow-black/60 sm:p-7">
@@ -150,6 +128,31 @@ export default function BlackBackgroundPage() {
               />
             </div>
           </div>
+        </section>
+
+        <section className="mx-auto max-w-4xl px-5 pb-14">
+          <h2 className="text-2xl font-bold text-white">Pure black color values</h2>
+          <dl className="my-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {[
+              ["Hex", "#000000"],
+              ["CSS shorthand", "#000"],
+              ["RGB", "rgb(0, 0, 0)"],
+              ["HSL", "hsl(0, 0%, 0%)"],
+            ].map(([label, value]) => (
+              <div key={label} className="rounded-xl border border-zinc-800 bg-zinc-950 p-4">
+                <dt className="text-sm text-zinc-400">{label}</dt>
+                <dd className="mt-1 font-mono text-lg text-white">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <h3 className="text-lg font-semibold text-white">Why do some searches use five zeros?</h3>
+          <p className="mt-3 leading-relaxed text-zinc-400">
+            In “black background 00000”, one zero is missing from the six-digit
+            hex code. A row of identical digits is easy to miscount. CSS rejects
+            <code> #00000</code>. Use <code>#000</code> and the browser doubles
+            each digit to form <code>#000000</code>, one pair each for red, green
+            and blue. In HSL, lightness is 0%, so changing the hue has no effect.
+          </p>
         </section>
 
         <section className="border-t border-zinc-900 bg-zinc-950/40">
